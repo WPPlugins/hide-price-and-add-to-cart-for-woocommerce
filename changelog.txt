@@ -1,3 +1,12 @@
+2026-08-20 - version 1.0.2
+* Add button styling options for the custom link button (CSS classes, remove default style, background and text color, width, height, padding, margin, border radius, font size)
+* Add an additional CSS field for the custom link button
+* Add woomanagers_custom_button_atts filter
+* Add translations for de_DE, fr_FR, es_ES, it_IT, pt_BR, nl_NL, ru_RU, ja and pl_PL
+* Regenerate the .pot file and correct outdated plugin name and description strings
+* Update the plugin version constant used for asset cache busting
+* Tested up to WordPress 7.1
+
 2026-02-18 - version 1.0.1
 * Fix hide price issue for variation
 

@@ -6,6 +6,10 @@ jQuery( document ).ready(
 		var ajaxurl = wmhp_vars.ajax_url;
 		var nonce   = wmhp_vars.nonce;
 
+		if ( $.fn.wpColorPicker ) {
+			$( '.wmhp-color-field' ).wpColorPicker();
+		}
+
 		$( '.wmhp_select2' ).select2();
 
 		$( '.wmhp_users' ).select2(

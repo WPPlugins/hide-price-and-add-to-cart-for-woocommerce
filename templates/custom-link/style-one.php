@@ -12,9 +12,12 @@
 
 defined( 'ABSPATH' ) || exit;
 
+$button_class = isset( $button_class ) ? $button_class : 'button';
+$button_style = isset( $button_style ) ? $button_style : '';
+
 ?>
 <div class="wm-hide-atc-text-container">
-	<a href="<?php echo esc_url( $replace_link ); ?>" class="button">
+	<a href="<?php echo esc_url( $replace_link ); ?>"<?php echo ( '' !== $button_class ) ? ' class="' . esc_attr( $button_class ) . '"' : ''; ?><?php echo ( '' !== $button_style ) ? ' style="' . esc_attr( $button_style ) . '"' : ''; ?>>
 		<?php echo esc_html( $replace_text ); ?>
 	</a>
 </div>

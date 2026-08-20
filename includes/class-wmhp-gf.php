@@ -153,12 +153,23 @@ class WMHP_GF {
 	 *
 	 * @param string $replace_text Message to show.
 	 * @param string $replace_link Link to redirect.
+	 * @param array  $button_atts  Optional. Button attributes ( 'class' and 'style' ).
 	 */
-	public static function show_custom_link( $replace_text, $replace_link ) {
+	public static function show_custom_link( $replace_text, $replace_link, $button_atts = array() ) {
+
+		$button_atts = wp_parse_args(
+			$button_atts,
+			array(
+				'class' => 'button',
+				'style' => '',
+			)
+		);
 
 		$args = array(
 			'replace_text' => $replace_text,
 			'replace_link' => $replace_link,
+			'button_class' => $button_atts['class'],
+			'button_style' => $button_atts['style'],
 		);
 
 		wc_get_template(
@@ -167,6 +178,80 @@ class WMHP_GF {
 			self::get_template_path(),
 			self::get_default_template_path()
 		);
+	}
+
+	/**
+	 * Build the sanitized class and inline-style attributes for the custom link button.
+	 *
+	 * @param int $rule_id ID of rule.
+	 *
+	 * @return array {
+	 *     @type string $class Space-separated, sanitized CSS class list.
+	 *     @type string $style Sanitized inline style declarations.
+	 * }
+	 */
+	public static function get_custom_button_atts( $rule_id ) {
+
+		// Build class list.
+		$classes = array();
+
+		if ( 'yes' !== (string) get_post_meta( $rule_id, 'wmhp_atc_btn_no_default', true ) ) {
+			$classes[] = 'button';
+		}
+
+		$custom_classes = (string) get_post_meta( $rule_id, 'wmhp_atc_btn_class', true );
+
+		if ( '' !== trim( $custom_classes ) ) {
+			foreach ( preg_split( '/\s+/', trim( $custom_classes ) ) as $class ) {
+				$sanitized = sanitize_html_class( $class );
+				if ( '' !== $sanitized ) {
+					$classes[] = $sanitized;
+				}
+			}
+		}
+
+		$class_attr = implode( ' ', array_unique( array_filter( $classes ) ) );
+
+		// Build inline style from individual fields.
+		$style_map = array(
+			'background-color' => 'wmhp_atc_btn_bg',
+			'color'            => 'wmhp_atc_btn_color',
+			'width'            => 'wmhp_atc_btn_width',
+			'height'           => 'wmhp_atc_btn_height',
+			'padding'          => 'wmhp_atc_btn_padding',
+			'margin'           => 'wmhp_atc_btn_margin',
+			'border-radius'    => 'wmhp_atc_btn_radius',
+			'font-size'        => 'wmhp_atc_btn_font_size',
+		);
+
+		$declarations = array();
+
+		foreach ( $style_map as $property => $meta_key ) {
+			$value = trim( (string) get_post_meta( $rule_id, $meta_key, true ) );
+			if ( '' !== $value ) {
+				$declarations[] = $property . ': ' . $value;
+			}
+		}
+
+		$custom_css = trim( (string) get_post_meta( $rule_id, 'wmhp_atc_btn_custom_css', true ) );
+
+		if ( '' !== $custom_css ) {
+			$declarations[] = rtrim( $custom_css, "; \t\n\r\0\x0B" );
+		}
+
+		$style_attr = implode( '; ', $declarations );
+
+		// safecss_filter_attr strips unsupported/unsafe properties and values.
+		if ( '' !== $style_attr ) {
+			$style_attr = safecss_filter_attr( $style_attr );
+		}
+
+		$atts = array(
+			'class' => $class_attr,
+			'style' => $style_attr,
+		);
+
+		return apply_filters( 'woomanagers_custom_button_atts', $atts, $rule_id );
 	}
 
 	/**

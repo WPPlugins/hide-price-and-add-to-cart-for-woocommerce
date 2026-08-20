@@ -94,7 +94,7 @@ class WMHP_Hide_Price {
 		}
 
 		if ( ! defined( 'WMHP_PLUGIN_VERSION' ) ) {
-			define( 'WMHP_PLUGIN_VERSION', '1.0.0' );
+			define( 'WMHP_PLUGIN_VERSION', '1.0.2' );
 		}
 	}
 

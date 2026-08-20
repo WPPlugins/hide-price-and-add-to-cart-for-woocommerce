@@ -40,8 +40,10 @@ class WMHP_Admin {
 	 */
 	public function enqueue_scripts() {
 
+		wp_enqueue_style( 'wp-color-picker' );
+
 		wp_enqueue_style( 'wmhp_admin_style', WMHP_PLUGIN_URL . 'assets/css/admin.css', array(), WMHP_PLUGIN_VERSION );
-		wp_enqueue_script( 'wmhp_admin_script', WMHP_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery' ), WMHP_PLUGIN_VERSION, true );
+		wp_enqueue_script( 'wmhp_admin_script', WMHP_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), WMHP_PLUGIN_VERSION, true );
 
 		$data = array(
 			'ajax_url' => admin_url( 'admin-ajax.php' ),
@@ -106,6 +108,11 @@ class WMHP_Admin {
 				$post_data = isset( $_POST[ $meta_key ] ) ? sanitize_text_field( $_POST[ $meta_key ] ) : '';
 				update_post_meta( $post_id, $meta_key, $post_data );
 
+			} elseif ( 'textarea' == $type ) {
+
+				$post_data = isset( $_POST[ $meta_key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $meta_key ] ) ) : '';
+				update_post_meta( $post_id, $meta_key, $post_data );
+
 			} elseif ( isset( $_POST[ $meta_key ] ) ) {
 
 				$post_data = sanitize_text_field( $_POST[ $meta_key ] );
@@ -132,6 +139,17 @@ class WMHP_Admin {
 			'wmhp_replace_price_text' => 'string',
 			'wmhp_hide_atc'           => 'checkbox',
 			'wmhp_replace_atc_text'   => 'string',
+			'wmhp_atc_btn_no_default' => 'checkbox',
+			'wmhp_atc_btn_class'      => 'string',
+			'wmhp_atc_btn_bg'         => 'string',
+			'wmhp_atc_btn_color'      => 'string',
+			'wmhp_atc_btn_width'      => 'string',
+			'wmhp_atc_btn_height'     => 'string',
+			'wmhp_atc_btn_padding'    => 'string',
+			'wmhp_atc_btn_margin'     => 'string',
+			'wmhp_atc_btn_radius'     => 'string',
+			'wmhp_atc_btn_font_size'  => 'string',
+			'wmhp_atc_btn_custom_css' => 'textarea',
 		);
 	}
 

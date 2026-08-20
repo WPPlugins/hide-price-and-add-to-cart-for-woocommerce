@@ -113,7 +113,8 @@ class WMHP_Atc_Btn {
 
 			$replace_text = $this->get_rule_atc_replace_text( $rule_id, $product );
 			$replace_link = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_link', true );
-			WMHP_GF::show_custom_link( $replace_text, $replace_link );
+			$button_atts  = WMHP_GF::get_custom_button_atts( $rule_id );
+			WMHP_GF::show_custom_link( $replace_text, $replace_link, $button_atts );
 
 		}
 	}
@@ -150,9 +151,10 @@ class WMHP_Atc_Btn {
 
 				$replace_text = $this->get_rule_atc_replace_text( $rule_id, $product );
 				$replace_link = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_link', true );
+				$button_atts  = WMHP_GF::get_custom_button_atts( $rule_id );
 
 				ob_start();
-				WMHP_GF::show_custom_link( $replace_text, $replace_link );
+				WMHP_GF::show_custom_link( $replace_text, $replace_link, $button_atts );
 				return ob_get_clean();
 
 			}

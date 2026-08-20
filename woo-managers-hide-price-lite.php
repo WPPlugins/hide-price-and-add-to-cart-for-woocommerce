@@ -3,7 +3,7 @@
  * Plugin Name: Hide price and add to cart Lite
  * Plugin URI: https://woomanagers.com/
  * Description: Hide price and add to cart for WooCommerce Products.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: WooManagers
  * Author URI: https://woomanagers.com
  * License: GPLv2

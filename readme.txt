@@ -4,7 +4,7 @@ Tags: hide price woocommerce, woocommerce catalog mode, hide add to cart woocomm
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,8 +155,18 @@ The plugin is designed for standard WordPress installations. Multisite support h
 4. Products & Taxonomies targeting — apply the rule to all products, or specific products, categories, tags, or brands.
 5. Frontend example — price replaced with custom text on a product page.
 6. Frontend example — Add to Cart button replaced with a custom link button.
+7. Button Styling options — add custom CSS classes, remove the default button style, and set colors, dimensions, spacing, and custom CSS for the custom link button.
 
 == Changelog ==
+
+= 1.0.2 =
+* New: Button styling options for the custom link button — add your own CSS classes, optionally remove the default button class, and set background color, text color, width, height, padding, margin, border radius and font size.
+* New: Additional CSS field for applying extra style declarations to the custom link button.
+* New: `woomanagers_custom_button_atts` filter to modify the button class and style attributes programmatically.
+* New: Bundled translations for German, French, Spanish, Italian, Portuguese (Brazil), Dutch, Russian, Japanese and Polish.
+* Tweak: Regenerated the translation template (.pot) and corrected outdated plugin name and description strings.
+* Tweak: Updated the plugin version constant used for asset cache busting.
+* Compatibility: Tested up to WordPress 7.1.
 
 = 1.0.1 =
 * Fix: Corrected price hiding for variable product variations.
@@ -165,6 +175,9 @@ The plugin is designed for standard WordPress installations. Multisite support h
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds styling options for the custom link button, bundled translations for nine languages, and WordPress 7.1 compatibility. Existing rules are unaffected and keep their current appearance.
 
 = 1.0.1 =
 Fixes a bug where prices were not correctly hidden for variable product variations. Update recommended for all users with variable products in their store.
