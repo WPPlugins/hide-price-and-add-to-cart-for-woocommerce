@@ -1,23 +1,23 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Hide price and add to cart Lite 1.0.2\n"
+"Project-Id-Version: Hide Price and Add to Cart for WooCommerce 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hide-price-and-add-to-cart-for-woocommerce/\n"
 "POT-Creation-Date: 2026-08-20 00:00+0000\n"
 "PO-Revision-Date: 2026-08-20 00:00+0000\n"
 "Last-Translator: WooManagers\n"
-"Language-Team: Russian\n"
-"Language: ru_RU\n"
+"Language-Team: Italian\n"
+"Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
-"X-Domain: wmhp_hide_price\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: hide-price-and-add-to-cart-for-woocommerce\n"
 "X-Generator: polib\n"
 
 #. Name of the plugin
 msgid "Hide price and add to cart Lite"
-msgstr "Скрытие цены и кнопки «В корзину» Lite"
+msgstr "Nascondi prezzo e aggiungi al carrello Lite"
 
 #. URI of the plugin
 msgid "https://woomanagers.com/"
@@ -25,7 +25,9 @@ msgstr ""
 
 #. Description of the plugin
 msgid "Hide price and add to cart for WooCommerce Products."
-msgstr "Скрытие цены и кнопки «В корзину» для товаров WooCommerce."
+msgstr ""
+"Nascondi il prezzo e il pulsante «Aggiungi al carrello» per i prodotti "
+"WooCommerce."
 
 #. Author of the plugin
 msgid "WooManagers"
@@ -37,238 +39,239 @@ msgstr ""
 
 #: includes/class-wmhp-hide-price.php:155
 msgid "A link to a Rule."
-msgstr "Ссылка на правило."
+msgstr "Un link a una regola."
 
 #: includes/class-wmhp-hide-price.php:134
 msgid "Add New"
-msgstr "Добавить"
+msgstr "Aggiungi nuova"
 
 #: includes/class-wmhp-hide-price.php:135
 msgid "Add new Rule"
-msgstr "Добавить новое правило"
+msgstr "Aggiungi nuova regola"
 
 #: includes/admin/meta-boxes/hide-price.php:191
 msgid "Additional CSS"
-msgstr "Дополнительный CSS"
+msgstr "CSS aggiuntivo"
 
 #: includes/admin/meta-boxes/products.php:27
 msgid "All products"
-msgstr "Все товары"
+msgstr "Tutti i prodotti"
 
 #: includes/admin/meta-boxes/hide-price.php:121
 msgid "Background color"
-msgstr "Цвет фона"
+msgstr "Colore di sfondo"
 
 #: includes/admin/meta-boxes/hide-price.php:173
 msgid "Border radius"
-msgstr "Радиус скругления"
+msgstr "Raggio del bordo"
 
 #: includes/admin/meta-boxes/hide-price.php:103
 msgid "Button CSS classes"
-msgstr "CSS-классы кнопки"
+msgstr "Classi CSS del pulsante"
 
 #: includes/admin/meta-boxes/hide-price.php:98
 msgid "Button Styling"
-msgstr "Оформление кнопки"
+msgstr "Stile del pulsante"
 
 #: includes/admin/meta-boxes/hide-price.php:89
 msgid "Custom link"
-msgstr "Пользовательская ссылка"
+msgstr "Link personalizzato"
 
 #: includes/class-wmhp-hide-price.php:136
 msgid "Edit"
-msgstr "Редактировать"
+msgstr "Modifica"
 
 #: includes/class-wmhp-hide-price.php:137
 msgid "Edit Rule"
-msgstr "Редактировать правило"
+msgstr "Modifica regola"
 
 #: includes/class-wmhp-hide-price.php:151
 msgid "Filter Rules"
-msgstr "Фильтровать правила"
+msgstr "Filtra regole"
 
 #: includes/admin/meta-boxes/hide-price.php:182
 msgid "Font size"
-msgstr "Размер шрифта"
+msgstr "Dimensione del carattere"
 
 #: includes/admin/meta-boxes/user-roles.php:54
 msgid "Guest"
-msgstr "Гость"
+msgstr "Ospite"
 
 #: includes/admin/meta-boxes/hide-price.php:146
 msgid "Height"
-msgstr "Высота"
+msgstr "Altezza"
 
 #: includes/admin/meta-boxes/hide-price.php:58
 msgid "Hide Add to cart?"
-msgstr "Скрыть «В корзину»?"
+msgstr "Nascondere «Aggiungi al carrello»?"
 
 #: includes/class-wmhp-admin.php:163
 msgid "Hide price & Add to cart"
-msgstr "Скрыть цену и «В корзину»"
+msgstr "Nascondi prezzo e aggiungi al carrello"
 
 #: includes/class-wmhp-hide-price.php:131
 msgid "Hide Price Rule"
-msgstr "Правило скрытия цены"
+msgstr "Regola di nascondimento prezzo"
 
 #: includes/class-wmhp-hide-price.php:130
 #: includes/class-wmhp-hide-price.php:132
 msgid "Hide Price Rules"
-msgstr "Правила скрытия цены"
+msgstr "Regole di nascondimento prezzo"
 
 #: includes/class-wmhp-hide-price.php:133
 msgctxt "Admin menu name"
 msgid "Hide Price Rules"
-msgstr "Правила скрытия"
+msgstr "Regole di nascondimento"
 
 #: includes/admin/meta-boxes/hide-price.php:40
 msgid "Hide Price?"
-msgstr "Скрыть цену?"
+msgstr "Nascondere il prezzo?"
 
 #: includes/admin/meta-boxes/user-roles.php:47
 msgid "Include user roles"
-msgstr "Включить роли пользователей"
+msgstr "Includi ruoli utente"
 
 #: includes/class-wmhp-hide-price.php:149
 msgid "Insert into Rule"
-msgstr "Вставить в правило"
+msgstr "Inserisci nella regola"
 
 #: includes/admin/meta-boxes/hide-price.php:164
 msgid "Margin"
-msgstr "Внешний отступ"
+msgstr "Margine"
 
 #: includes/class-wmhp-hide-price.php:138
 msgid "New Rule"
-msgstr "Новое правило"
+msgstr "Nuova regola"
 
 #: includes/class-wmhp-hide-price.php:142
 msgid "No Rules found"
-msgstr "Правила не найдены"
+msgstr "Nessuna regola trovata"
 
 #: includes/class-wmhp-hide-price.php:143
 msgid "No Rules found in trash"
-msgstr "В корзине нет правил"
+msgstr "Nessuna regola nel cestino"
 
 #: includes/admin/meta-boxes/hide-price.php:155
 msgid "Padding"
-msgstr "Внутренний отступ"
+msgstr "Spaziatura interna"
 
 #: includes/class-wmhp-hide-price.php:144
 msgid "Parent Rule"
-msgstr "Родительское правило"
+msgstr "Regola principale"
 
 #: includes/class-wmhp-hide-price.php:77
 msgid ""
 "plugin is currently deactivated. The WooCommerce plugin is required for this"
 " particular plugin to function"
 msgstr ""
-"Плагин в настоящее время отключён. Для работы этого плагина требуется плагин"
-" WooCommerce."
+"Il plugin è attualmente disattivato. Il plugin WooCommerce è necessario per "
+"il funzionamento di questo plugin."
 
 #: includes/class-wmhp-admin.php:188
 msgid "Products & Taxanomies"
-msgstr "Товары и таксономии"
+msgstr "Prodotti e tassonomie"
 
 #: includes/admin/meta-boxes/hide-price.php:112
 msgid "Remove default button style"
-msgstr "Удалить стиль кнопки по умолчанию"
+msgstr "Rimuovi lo stile predefinito del pulsante"
 
 #: includes/class-wmhp-hide-price.php:147
 msgid "Remove Rule image"
-msgstr "Удалить изображение правила"
+msgstr "Rimuovi immagine della regola"
 
 #: includes/admin/meta-boxes/hide-price.php:67
 msgid "Replace add to cart options"
-msgstr "Параметры замены кнопки «В корзину»"
+msgstr "Opzioni di sostituzione «Aggiungi al carrello»"
 
 #: includes/admin/meta-boxes/hide-price.php:49
 msgid "Replace text with price"
-msgstr "Текст вместо цены"
+msgstr "Testo sostitutivo del prezzo"
 
 #: includes/admin/meta-boxes/hide-price.php:74
 msgid "Replace with custom link button"
-msgstr "Заменить кнопкой с произвольной ссылкой"
+msgstr "Sostituisci con pulsante link personalizzato"
 
 #: includes/admin/meta-boxes/hide-price.php:71
 msgid "Replace with Text"
-msgstr "Заменить текстом"
+msgstr "Sostituisci con testo"
 
 #: includes/class-wmhp-hide-price.php:145
 msgid "Rule image"
-msgstr "Изображение правила"
+msgstr "Immagine della regola"
 
 #: includes/class-wmhp-hide-price.php:154
 msgid "Rule Link"
-msgstr "Ссылка на правило"
+msgstr "Link della regola"
 
 #: includes/class-wmhp-hide-price.php:153
 msgid "Rules list"
-msgstr "Список правил"
+msgstr "Elenco delle regole"
 
 #: includes/class-wmhp-hide-price.php:152
 msgid "Rules navigation"
-msgstr "Навигация по правилам"
+msgstr "Navigazione delle regole"
 
 #: includes/class-wmhp-hide-price.php:141
 msgid "Search Rules"
-msgstr "Искать правила"
+msgstr "Cerca regole"
 
 #: includes/admin/meta-boxes/products.php:58
 msgid "Select Categories"
-msgstr "Выберите категории"
+msgstr "Seleziona categorie"
 
 #: includes/admin/meta-boxes/products.php:36
 msgid "Select Products"
-msgstr "Выберите товары"
+msgstr "Seleziona prodotti"
 
 #: includes/admin/meta-boxes/products.php:78
 msgid "Select Tags"
-msgstr "Выберите метки"
+msgstr "Seleziona tag"
 
 #: includes/admin/meta-boxes/user-roles.php:24
 msgid "Select User(s)"
-msgstr "Выберите пользователей"
+msgstr "Seleziona utenti"
 
 #: includes/class-wmhp-hide-price.php:146
 msgid "Set Rule image"
-msgstr "Задать изображение правила"
+msgstr "Imposta immagine della regola"
 
 #: includes/admin/meta-boxes/hide-price.php:129
 msgid "Text color"
-msgstr "Цвет текста"
+msgstr "Colore del testo"
 
 #: includes/admin/meta-boxes/hide-price.php:80
 msgid "Text/Button Text"
-msgstr "Текст/текст кнопки"
+msgstr "Testo/Testo del pulsante"
 
 #: includes/class-wmhp-hide-price.php:157
 msgid "This is where you can add hide price rules in this store."
-msgstr "Здесь вы можете добавить правила скрытия цены для этого магазина."
+msgstr ""
+"Qui puoi aggiungere regole di nascondimento prezzo per questo negozio."
 
 #: includes/class-wmhp-ajax.php:34 includes/class-wmhp-ajax.php:71
 msgid "Unauthorized access."
-msgstr "Несанкционированный доступ."
+msgstr "Accesso non autorizzato."
 
 #: includes/class-wmhp-hide-price.php:150
 msgid "Uploaded to this Rule"
-msgstr "Загружено в это правило"
+msgstr "Caricato in questa regola"
 
 #: includes/class-wmhp-hide-price.php:148
 msgid "Use as Rule image"
-msgstr "Использовать как изображение правила"
+msgstr "Usa come immagine della regola"
 
 #: includes/class-wmhp-admin.php:175
 msgid "Users & Roles"
-msgstr "Пользователи и роли"
+msgstr "Utenti e ruoli"
 
 #: includes/class-wmhp-hide-price.php:139
 msgid "View Rule"
-msgstr "Просмотреть правило"
+msgstr "Visualizza regola"
 
 #: includes/class-wmhp-hide-price.php:140
 msgid "View Rules"
-msgstr "Просмотреть правила"
+msgstr "Visualizza regole"
 
 #: includes/admin/meta-boxes/hide-price.php:137
 msgid "Width"
-msgstr "Ширина"
+msgstr "Larghezza"

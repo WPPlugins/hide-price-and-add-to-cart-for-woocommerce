@@ -1,0 +1,352 @@
+# Copyright (C) 2026 WooManagers (WMGRs)
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Hide Price and Add to Cart for WooCommerce 1.0.3\n"
+"Report-Msgid-Bugs-To: https://woomanagers.com/support/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-16T05:53:27+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"X-Domain: hide-price-and-add-to-cart-for-woocommerce\n"
+
+#: includes/class-wmhp-hide-price.php:147
+msgid "A link to a Rule."
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:126
+msgid "Add New"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:127
+msgid "Add new Rule"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:161
+msgid "Additional CSS"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:48
+msgid "All products"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:24
+msgid "Apply the rule to every product in these categories."
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:38
+msgid "Apply the rule to every product of these brands."
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:31
+msgid "Apply the rule to every product with these tags."
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:52
+msgid "Apply this rule on all products."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:134
+msgid "Background color"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:39
+msgid "Border radius"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:116
+msgid "Button CSS classes"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:111
+msgid "Button Styling"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:39
+msgid "CSS border-radius value. ex. \"4px\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:40
+msgid "CSS font-size value. ex. \"16px\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:36
+msgid "CSS height value. ex. \"48px\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:38
+msgid "CSS margin value. ex. \"10px 0\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:37
+msgid "CSS padding value. ex. \"10px 20px\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:35
+msgid "CSS width value. ex. \"200px\" or \"100%\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:102
+msgid "Custom link"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:106
+msgid "Custom url of button."
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:128
+msgid "Edit"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:129
+msgid "Edit Rule"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:165
+msgid "Extra CSS declarations applied to the button. Unsupported or unsafe properties are removed automatically."
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:143
+msgid "Filter Rules"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:40
+msgid "Font size"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:53
+msgid "For selected users and roles, hide prices of selected products and taxonomies."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:71
+msgid "For selected users and roles, hide the Add to Cart button of selected products and taxonomies."
+msgstr ""
+
+#: includes/admin/meta-boxes/user-roles.php:48
+msgid "Guest (not logged in)"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:36
+msgid "Height"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:67
+msgid "Hide Add to cart?"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:123
+msgid "Hide Price Rule"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:122 includes/class-wmhp-hide-price.php:124
+msgid "Hide Price Rules"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:64
+msgid "Hide Price and Add to Cart for WooCommerce"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:49
+msgid "Hide Price?"
+msgstr ""
+
+#: includes/class-wmhp-admin.php:198
+msgid "Hide price & Add to cart"
+msgstr ""
+
+#: includes/admin/meta-boxes/user-roles.php:41
+msgid "Include user roles"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:141
+msgid "Insert into Rule"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:38
+msgid "Margin"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:130
+msgid "New Rule"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:134
+msgid "No Rules found"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:135
+msgid "No Rules found in trash"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:37
+msgid "Padding"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:136
+msgid "Parent Rule"
+msgstr ""
+
+#: includes/class-wmhp-admin.php:219
+msgid "Products & Taxonomies"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:139
+msgid "Remove Rule image"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:125
+msgid "Remove default button style"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:129
+msgid "Remove the theme default \"button\" class so only your own classes and styles apply."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:76
+msgid "Replace add to cart options"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:58
+msgid "Replace text with price"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:81
+msgid "Replace with Text"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:86
+msgid "Replace with custom link button"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:146
+msgid "Rule Link"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:137
+msgid "Rule image"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:145
+msgid "Rules list"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:144
+msgid "Rules navigation"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:133
+msgid "Search Rules"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:60
+msgid "Search products…"
+msgstr ""
+
+#: includes/admin/meta-boxes/user-roles.php:25
+msgid "Search users…"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:37
+msgid "Select Brands"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:23
+msgid "Select Categories"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:57
+msgid "Select Products"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:30
+msgid "Select Tags"
+msgstr ""
+
+#: includes/admin/meta-boxes/user-roles.php:22
+msgid "Select User(s)"
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:71
+msgid "Select individual products for the rule."
+msgstr ""
+
+#: includes/admin/meta-boxes/user-roles.php:36
+msgid "Select individual users for the rule."
+msgstr ""
+
+#: includes/admin/meta-boxes/user-roles.php:50
+msgid "Select the user roles that apply to this rule. Leave users and roles empty to apply the rule to everyone."
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:138
+msgid "Set Rule image"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:120
+msgid "Space-separated CSS classes to add to the button. ex. \"btn btn-primary\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:142
+msgid "Text color"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:97
+msgid "Text to replace the add to cart. ex. \"Request a Quote\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:62
+msgid "Text to replace the prices. ex. \"Ask for Price\"."
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:93
+msgid "Text/Button Text"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:149
+msgid "This is where you can add hide price rules in this store."
+msgstr ""
+
+#: includes/admin/meta-boxes/products.php:100
+msgid "This taxonomy is not available on your store."
+msgstr ""
+
+#: includes/class-wmhp-ajax.php:36
+msgid "Unauthorized access."
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:142
+msgid "Uploaded to this Rule"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:140
+msgid "Use as Rule image"
+msgstr ""
+
+#: includes/class-wmhp-admin.php:208
+msgid "Users & Roles"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:131
+msgid "View Rule"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:132
+msgid "View Rules"
+msgstr ""
+
+#: includes/admin/meta-boxes/hide-price.php:35
+msgid "Width"
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:65
+msgid "requires WooCommerce to be installed and active. The plugin does nothing until WooCommerce is activated."
+msgstr ""
+
+#: includes/class-wmhp-hide-price.php:125
+msgctxt "Admin menu name"
+msgid "Hide Price Rules"
+msgstr ""
+

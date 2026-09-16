@@ -2,7 +2,7 @@
 /**
  * Functionality to remove and replace add to cart button.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,9 +22,9 @@ class WMHP_Atc_Btn {
 	/**
 	 * All rules to replace add to cart button.
 	 *
-	 * @var array
+	 * @var WMHP_Rules
 	 */
-	public $rules = array();
+	public $rules;
 
 	/**
 	 * Constructor of class.
@@ -44,12 +44,44 @@ class WMHP_Atc_Btn {
 	public function add_hooks() {
 
 		foreach ( wc_get_product_types() as $product_type => $type_name ) {
-
-			$action   = 'woocommerce_' . $product_type . '_add_to_cart';
-			$callback = 'replace_single_add_to_cart';
-
-			add_action( $action, array( $this, $callback ), 5, 1 );
+			add_action( 'woocommerce_' . $product_type . '_add_to_cart', array( $this, 'replace_single_add_to_cart' ), 5 );
 		}
+	}
+
+	/**
+	 * Find the first hide-add-to-cart rule that applies to a product for the current visitor.
+	 *
+	 * @param WC_Product $product Product object.
+	 *
+	 * @return int Rule ID or 0.
+	 */
+	public function get_active_rule( $product ) {
+
+		if ( ! $product instanceof WC_Product || ! WMHP_GF::should_apply_rules() ) {
+			return 0;
+		}
+
+		if ( $product->is_type( 'variation' ) ) {
+			$parent = wc_get_product( $product->get_parent_id() );
+			if ( $parent ) {
+				$product = $parent;
+			}
+		}
+
+		foreach ( $this->rules->get_atc_rules() as $rule_id ) {
+
+			if ( ! WMHP_GF::is_role_applicable( $rule_id ) ) {
+				continue;
+			}
+
+			if ( ! WMHP_GF::is_rule_applicable( $rule_id, $product ) ) {
+				continue;
+			}
+
+			return (int) $rule_id;
+		}
+
+		return 0;
 	}
 
 	/**
@@ -59,6 +91,16 @@ class WMHP_Atc_Btn {
 
 		global $product;
 
+		if ( ! $product instanceof WC_Product ) {
+			return;
+		}
+
+		$rule_id = $this->get_active_rule( $product );
+
+		if ( ! $rule_id ) {
+			return;
+		}
+
 		$hook     = 'woocommerce_' . $product->get_type() . '_add_to_cart';
 		$action   = 'woocommerce_' . $product->get_type() . '_add_to_cart';
 		$priority = 30;
@@ -66,30 +108,18 @@ class WMHP_Atc_Btn {
 		if ( $product->is_type( 'variable' ) ) {
 			$hook     = 'woocommerce_single_variation';
 			$action   = 'woocommerce_single_variation_add_to_cart_button';
-			$priority = '20';
+			$priority = 20;
 		}
 
 		if ( $product->is_type( 'subscription' ) ) {
 			$action = 'WC_Subscriptions::subscription_add_to_cart';
 		}
 
-		$rules = $this->rules->get_atc_rules();
+		remove_action( $hook, $action, $priority );
 
-		foreach ( $rules as $rule_id ) {
+		$this->active_rule_id = $rule_id;
 
-			if ( ! WMHP_GF::is_role_applicable( $rule_id ) ) {
-				continue;
-			}
-
-			if ( ! WMHP_GF::is_rule_applicable( $rule_id, $product ) ) {
-				continue;
-			}
-
-			remove_action( $hook, $action, $priority );
-			$this->active_rule_id = $rule_id;
-			add_action( $hook, array( $this, 'hp_single_add_to_cart' ) );
-			return;
-		}
+		add_action( $hook, array( $this, 'hp_single_add_to_cart' ) );
 	}
 
 	/**
@@ -99,70 +129,69 @@ class WMHP_Atc_Btn {
 
 		global $product;
 
-		if ( empty( $rule_id ) || 'wmhp_hide_price' !== get_post_type( $rule_id ) ) {
-			$rule_id = $this->active_rule_id;
+		$rule_id = $this->active_rule_id;
+
+		if ( ! $rule_id || 'wmhp_hide_price' !== get_post_type( $rule_id ) ) {
+			return;
 		}
 
 		$atc_options = (string) get_post_meta( $rule_id, 'wmhp_hide_atc_options', true );
 
-		if ( 'text' == $atc_options ) {
+		if ( 'text' === $atc_options ) {
 
-			echo wp_kses_post( $this->get_rule_atc_replace_text( $rule_id, $product ) );
+			WMHP_GF::show_text( $this->get_rule_atc_replace_text( $rule_id, $product ) );
 
-		} elseif ( 'link' == $atc_options ) {
+		} elseif ( 'link' === $atc_options ) {
 
 			$replace_text = $this->get_rule_atc_replace_text( $rule_id, $product );
 			$replace_link = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_link', true );
 			$button_atts  = WMHP_GF::get_custom_button_atts( $rule_id );
 			WMHP_GF::show_custom_link( $replace_text, $replace_link, $button_atts );
-
 		}
+
+		/**
+		 * Fires after the add-to-cart replacement for a rule has been printed (or when the
+		 * rule uses an option this plugin does not render itself).
+		 *
+		 * @since 1.0.3
+		 *
+		 * @param int        $rule_id     Active rule ID.
+		 * @param string     $atc_options Selected replacement option.
+		 * @param WC_Product $product     Product.
+		 */
+		do_action( 'wmhp_after_single_add_to_cart_replacement', $rule_id, $atc_options, $product );
 	}
 
 	/**
 	 * Replace loop add to cart button.
 	 *
-	 * @param string     $link Link of add to cart button.
+	 * @param string     $link    Link of add to cart button.
 	 * @param WC_Product $product Object of WC_Product class.
 	 *
 	 * @return string
 	 */
 	public function replace_loop_add_to_cart( $link, $product ) {
 
-		$rules = $this->rules->get_atc_rules();
+		$rule_id = $this->get_active_rule( $product );
 
-		foreach ( $rules as $rule_id ) {
-
-			if ( ! WMHP_GF::is_role_applicable( $rule_id ) ) {
-				continue;
-			}
-
-			if ( ! WMHP_GF::is_rule_applicable( $rule_id, $product ) ) {
-				continue;
-			}
-
-			$atc_options = (string) get_post_meta( $rule_id, 'wmhp_hide_atc_options', true );
-
-			if ( 'text' == $atc_options ) {
-
-				return $this->get_rule_atc_replace_text( $rule_id, $product );
-
-			} elseif ( 'link' == $atc_options ) {
-
-				$replace_text = $this->get_rule_atc_replace_text( $rule_id, $product );
-				$replace_link = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_link', true );
-				$button_atts  = WMHP_GF::get_custom_button_atts( $rule_id );
-
-				ob_start();
-				WMHP_GF::show_custom_link( $replace_text, $replace_link, $button_atts );
-				return ob_get_clean();
-
-			}
-
-			return $this->get_rule_atc_replace_text( $rule_id, $product );
+		if ( ! $rule_id ) {
+			return $link;
 		}
 
-		return $link;
+		$atc_options  = (string) get_post_meta( $rule_id, 'wmhp_hide_atc_options', true );
+		$replace_text = $this->get_rule_atc_replace_text( $rule_id, $product );
+
+		if ( 'link' === $atc_options ) {
+
+			$replace_link = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_link', true );
+			$button_atts  = WMHP_GF::get_custom_button_atts( $rule_id );
+
+			ob_start();
+			WMHP_GF::show_custom_link( $replace_text, $replace_link, $button_atts );
+			return (string) ob_get_clean();
+		}
+
+		return wp_kses_post( $replace_text );
 	}
 
 	/**
@@ -177,9 +206,17 @@ class WMHP_Atc_Btn {
 
 		$replace_text = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_text', true );
 
+		/**
+		 * Filter the text (or button label) that replaces the Add to Cart button.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param string     $replace_text Replacement text.
+		 * @param int        $rule_id      Rule ID.
+		 * @param WC_Product $product      Product.
+		 */
 		return apply_filters( 'woomanagers_replace_add_to_cart_text', $replace_text, $rule_id, $product );
 	}
 }
 
-// Instant fo class to activate the class hooks.
 new WMHP_Atc_Btn();

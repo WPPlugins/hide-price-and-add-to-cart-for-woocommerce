@@ -7,7 +7,7 @@
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/wm-hide-price/text/style-one.php.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;

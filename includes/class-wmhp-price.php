@@ -4,7 +4,7 @@
  *
  * - Hide Price hooks and actions.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,9 +17,9 @@ class WMHP_Price {
 	/**
 	 * Rules for hide price.
 	 *
-	 * @var object
+	 * @var WMHP_Rules
 	 */
-	public $rules = array();
+	public $rules;
 
 	/**
 	 * Constructor of class.
@@ -32,23 +32,26 @@ class WMHP_Price {
 	}
 
 	/**
-	 * Hide price for selected rules.
+	 * Find the first hide-price rule that applies to a product for the current visitor.
 	 *
-	 * @param string     $price_html  HTML of product price.
-	 * @param WC_Product $product     Object of product.
+	 * @param WC_Product $product Product object.
 	 *
-	 * @return string price or text to replace to the price.
+	 * @return int Rule ID or 0.
 	 */
-	public function replace_price_html( $price_html, $product ) {
-		
-		if('variation' === $product->get_type() ) {
-			$product_id = $product->get_parent_id();
-			$product    = wc_get_product( $product_id );
+	public function get_active_rule( $product ) {
+
+		if ( ! $product instanceof WC_Product || ! WMHP_GF::should_apply_rules() ) {
+			return 0;
 		}
 
-		$price_rules = $this->rules->get_price_rules();
+		if ( $product->is_type( 'variation' ) ) {
+			$parent = wc_get_product( $product->get_parent_id() );
+			if ( $parent ) {
+				$product = $parent;
+			}
+		}
 
-		foreach ( $price_rules as $rule_id ) {
+		foreach ( $this->rules->get_price_rules() as $rule_id ) {
 
 			if ( ! WMHP_GF::is_role_applicable( $rule_id ) ) {
 				continue;
@@ -58,16 +61,35 @@ class WMHP_Price {
 				continue;
 			}
 
-			return $this->get_rule_price_replace_text( $rule_id, $product );
+			return (int) $rule_id;
 		}
 
-		return $price_html;
+		return 0;
+	}
+
+	/**
+	 * Hide price for selected rules.
+	 *
+	 * @param string     $price_html  HTML of product price.
+	 * @param WC_Product $product     Object of product.
+	 *
+	 * @return string price or text to replace to the price.
+	 */
+	public function replace_price_html( $price_html, $product ) {
+
+		$rule_id = $this->get_active_rule( $product );
+
+		if ( ! $rule_id ) {
+			return $price_html;
+		}
+
+		return $this->get_rule_price_replace_text( $rule_id, $product );
 	}
 
 	/**
 	 * Get text to replace the price of product.
 	 *
-	 * @param string     $rule_id  ID of rule.
+	 * @param int        $rule_id  ID of rule.
 	 * @param WC_Product $product  Object of product.
 	 *
 	 * @return string price or text to replace to the price.
@@ -76,6 +98,15 @@ class WMHP_Price {
 
 		$replace_text = (string) get_post_meta( $rule_id, 'wmhp_replace_price_text', true );
 
+		/**
+		 * Filter the text that replaces a hidden price.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param string     $replace_text Replacement text.
+		 * @param int        $rule_id      Rule ID.
+		 * @param WC_Product $product      Product.
+		 */
 		return apply_filters( 'woomanagers_replace_price_text', $replace_text, $rule_id, $product );
 	}
 }

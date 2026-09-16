@@ -1,11 +1,11 @@
 === Hide Price and Add to Cart for WooCommerce ===
 Contributors: woomanagers
 Tags: hide price woocommerce, woocommerce catalog mode, hide add to cart woocommerce, woocommerce b2b, role based pricing woocommerce
-Requires at least: 5.9
+Requires at least: 6.2
 Tested up to: 7.1
-Requires PHP: 7.2
-Stable tag: 1.0.2
-License: GPLv2
+Requires PHP: 7.4
+Stable tag: 1.0.3
+License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Hide product prices and the Add to Cart button in WooCommerce with rule-based control. Perfect for B2B, wholesale, and catalog mode stores.
@@ -159,6 +159,18 @@ The plugin is designed for standard WordPress installations. Multisite support h
 
 == Changelog ==
 
+= 1.0.3 =
+* Fix: Brand targeting and tag targeting now save every selected term (the tag and brand fields only kept the last selection).
+* Fix: Theme template overrides in `yourtheme/woocommerce/wm-hide-price/` are now found.
+* Fix: Rule lists are filtered on every call so add-ons see a consistent set of rules within a request; caches are flushed when a rule is trashed, restored or deleted.
+* Fix: Prices and buttons are no longer replaced in WooCommerce REST API (wc/v3) responses used by back-office integrations. Storefront and Store API behaviour is unchanged.
+* Fix: Bundled translations now load (the language path was incorrect) and the text domain matches the plugin slug so WordPress.org language packs can be delivered.
+* Fix: Duplicate element IDs and doubled `checked` attributes in the rule editor.
+* Tweak: Inputs are sanitised per field type; the custom link URL is validated as a URL.
+* Tweak: Admin assets load only on the Hide Price Rule screens.
+* Tweak: Requires PHP 7.4+ and WordPress 6.2+; declares compatibility with WooCommerce High-Performance Order Storage and block-based Cart & Checkout.
+* Dev: New `wmhp_should_apply_rules` filter and `wmhp_after_single_add_to_cart_replacement` action.
+
 = 1.0.2 =
 * New: Button styling options for the custom link button — add your own CSS classes, optionally remove the default button class, and set background color, text color, width, height, padding, margin, border radius and font size.
 * New: Additional CSS field for applying extra style declarations to the custom link button.
@@ -175,6 +187,9 @@ The plugin is designed for standard WordPress installations. Multisite support h
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Compatibility and bug-fix release: brand/tag targeting saves correctly, REST API responses keep real prices, translations load, HPOS compatibility declared. Now requires PHP 7.4 and WordPress 6.2.
 
 = 1.0.2 =
 Adds styling options for the custom link button, bundled translations for nine languages, and WordPress 7.1 compatibility. Existing rules are unaffected and keep their current appearance.

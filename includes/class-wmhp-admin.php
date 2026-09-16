@@ -6,7 +6,7 @@
  * - Add meta boxes.
  * - Save meta of custom post type meta-boxes.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -31,30 +31,51 @@ class WMHP_Admin {
 		$this->init();
 
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
-		add_action( 'add_meta_boxes', array( $this, 'add_meta_boxes' ) );
+		add_action( 'add_meta_boxes_wmhp_hide_price', array( $this, 'add_meta_boxes' ) );
 		add_action( 'save_post_wmhp_hide_price', array( $this, 'save_meta' ), 100, 2 );
+
+		// Keep the cached rule lists in step with every status change (trash, restore, delete).
+		add_action( 'save_post_wmhp_hide_price', array( 'WMHP_Rules', 'flush_cache' ), 1 );
+		add_action( 'deleted_post', array( 'WMHP_Rules', 'flush_cache' ) );
+		add_action( 'trashed_post', array( 'WMHP_Rules', 'flush_cache' ) );
+		add_action( 'untrashed_post', array( 'WMHP_Rules', 'flush_cache' ) );
 	}
 
 	/**
-	 * Enqueue admin scripts.
+	 * Enqueue admin scripts on the rule screens only.
+	 *
+	 * @param string $hook_suffix Current admin page.
 	 */
-	public function enqueue_scripts() {
+	public function enqueue_scripts( $hook_suffix ) {
+
+		if ( ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) ) {
+			return;
+		}
+
+		$screen = get_current_screen();
+
+		if ( ! $screen || 'wmhp_hide_price' !== $screen->post_type ) {
+			return;
+		}
 
 		wp_enqueue_style( 'wp-color-picker' );
 
-		wp_enqueue_style( 'wmhp_admin_style', WMHP_PLUGIN_URL . 'assets/css/admin.css', array(), WMHP_PLUGIN_VERSION );
-		wp_enqueue_script( 'wmhp_admin_script', WMHP_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker' ), WMHP_PLUGIN_VERSION, true );
-
-		$data = array(
-			'ajax_url' => admin_url( 'admin-ajax.php' ),
-			'nonce'    => wp_create_nonce( 'wp_nonce' ),
-		);
-		wp_localize_script( 'wmhp_admin_script', 'wmhp_vars', $data );
-
 		if ( defined( 'WC_PLUGIN_FILE' ) ) {
-			wp_enqueue_style( 'select2', plugins_url( 'assets/css/select2.css', WC_PLUGIN_FILE ), array(), '5.7.2' );
+			wp_enqueue_style( 'select2', plugins_url( 'assets/css/select2.css', WC_PLUGIN_FILE ), array(), WMHP_PLUGIN_VERSION );
 			wp_enqueue_script( 'select2', plugins_url( 'assets/js/select2/select2.min.js', WC_PLUGIN_FILE ), array( 'jquery' ), '4.0.3', true );
 		}
+
+		wp_enqueue_style( 'wmhp_admin_style', WMHP_PLUGIN_URL . 'assets/css/admin.css', array(), WMHP_PLUGIN_VERSION );
+		wp_enqueue_script( 'wmhp_admin_script', WMHP_PLUGIN_URL . 'assets/js/admin.js', array( 'jquery', 'wp-color-picker', 'select2' ), WMHP_PLUGIN_VERSION, true );
+
+		wp_localize_script(
+			'wmhp_admin_script',
+			'wmhp_vars',
+			array(
+				'ajax_url' => admin_url( 'admin-ajax.php' ),
+				'nonce'    => wp_create_nonce( 'wmhp_ajax_search' ),
+			)
+		);
 	}
 
 	/**
@@ -65,19 +86,12 @@ class WMHP_Admin {
 	 */
 	public function save_meta( $post_id, $post = false ) {
 
-		global $wp_object_cache;
-
-		if ( isset( $wp_object_cache->group_ops['wmhp_cache_group_rules'] ) ) {
-			$wp_object_cache->group_ops['wmhp_cache_group_rules'] = array();
-		}
-
-		// $post_id and $post are required
-		if ( empty( $post_id ) || empty( $post ) ) {
+		if ( empty( $post_id ) || ! $post instanceof WP_Post ) {
 			return;
 		}
 
 		// Don't save meta boxes for revisions or autosaves.
-		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || is_int( wp_is_post_revision( $post ) ) || is_int( wp_is_post_autosave( $post ) ) ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) ) {
 			return;
 		}
 
@@ -92,32 +106,52 @@ class WMHP_Admin {
 		}
 
 		// Check the post being saved == the $post_id to prevent triggering this call for other save_post events.
-		if ( empty( $_POST['post_ID'] ) || absint( $_POST['post_ID'] ) !== $post_id ) {
+		if ( empty( $_POST['post_ID'] ) || absint( $_POST['post_ID'] ) !== (int) $post_id ) {
 			return;
 		}
 
 		foreach ( $this->meta_keys as $meta_key => $type ) {
 
-			if ( 'array' == $type ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitised per type in sanitize_value().
+			$raw = isset( $_POST[ $meta_key ] ) ? wp_unslash( $_POST[ $meta_key ] ) : null;
 
-				$post_data = isset( $_POST[ $meta_key ] ) ? sanitize_meta( '', $_POST[ $meta_key ], '' ) : array();
-				update_post_meta( $post_id, $meta_key, $post_data );
+			update_post_meta( $post_id, $meta_key, self::sanitize_value( $raw, $type ) );
+		}
 
-			} elseif ( 'checkbox' == $type ) {
+		WMHP_Rules::flush_cache();
+	}
 
-				$post_data = isset( $_POST[ $meta_key ] ) ? sanitize_text_field( $_POST[ $meta_key ] ) : '';
-				update_post_meta( $post_id, $meta_key, $post_data );
+	/**
+	 * Sanitise a submitted value by its declared type.
+	 *
+	 * @param mixed  $raw  Raw (unslashed) value or null.
+	 * @param string $type One of array|checkbox|textarea|url|string.
+	 *
+	 * @return mixed
+	 */
+	public static function sanitize_value( $raw, $type ) {
 
-			} elseif ( 'textarea' == $type ) {
+		switch ( $type ) {
 
-				$post_data = isset( $_POST[ $meta_key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $meta_key ] ) ) : '';
-				update_post_meta( $post_id, $meta_key, $post_data );
+			case 'array':
+				if ( ! is_array( $raw ) ) {
+					return array();
+				}
+				$clean = array_map( 'sanitize_text_field', array_map( 'strval', $raw ) );
+				return array_values( array_filter( array_unique( $clean ), 'strlen' ) );
 
-			} elseif ( isset( $_POST[ $meta_key ] ) ) {
+			case 'checkbox':
+				return ( is_scalar( $raw ) && 'yes' === $raw ) ? 'yes' : '';
 
-				$post_data = sanitize_text_field( $_POST[ $meta_key ] );
-				update_post_meta( $post_id, $meta_key, $post_data );
-			}
+			case 'textarea':
+				return is_scalar( $raw ) ? sanitize_textarea_field( $raw ) : '';
+
+			case 'url':
+				return is_scalar( $raw ) ? esc_url_raw( trim( $raw, " \n\r\t\v\x00" ) ) : '';
+
+			case 'string':
+			default:
+				return is_scalar( $raw ) ? sanitize_text_field( $raw ) : '';
 		}
 	}
 
@@ -133,8 +167,9 @@ class WMHP_Admin {
 			'wmhp_products'           => 'array',
 			'wmhp_categories'         => 'array',
 			'wmhp_tags'               => 'array',
+			'wmhp_brands'             => 'array',
 			'wmhp_hide_atc_options'   => 'string',
-			'wmhp_replace_atc_link'   => 'string',
+			'wmhp_replace_atc_link'   => 'url',
 			'wmhp_hide_price'         => 'checkbox',
 			'wmhp_replace_price_text' => 'string',
 			'wmhp_hide_atc'           => 'checkbox',
@@ -159,20 +194,18 @@ class WMHP_Admin {
 	public function add_meta_boxes() {
 
 		add_meta_box(
-			'wmhp_hide_price',
-			__( 'Hide price & Add to cart', 'wmhp_hide_price' ),
+			'wmhp_hide_price_box',
+			__( 'Hide price & Add to cart', 'hide-price-and-add-to-cart-for-woocommerce' ),
 			array( $this, 'add_hide_price_metabox' ),
 			'wmhp_hide_price',
 			'advanced',
 			'high'
 		);
 
-		$wmhp_user_roles = get_option( 'wmhp_enable_userroles', 'yes' );
-
-		if ( 'yes' == $wmhp_user_roles ) {
+		if ( 'yes' === get_option( 'wmhp_enable_userroles', 'yes' ) ) {
 			add_meta_box(
-				'wmhp_user_roles',
-				__( 'Users & Roles', 'wmhp_hide_price' ),
+				'wmhp_user_roles_box',
+				__( 'Users & Roles', 'hide-price-and-add-to-cart-for-woocommerce' ),
 				array( $this, 'add_user_role_metabox' ),
 				'wmhp_hide_price',
 				'advanced',
@@ -180,12 +213,10 @@ class WMHP_Admin {
 			);
 		}
 
-		$wmhp_enable_products = get_option( 'wmhp_enable_products', 'yes' );
-
-		if ( 'yes' == $wmhp_enable_products ) {
+		if ( 'yes' === get_option( 'wmhp_enable_products', 'yes' ) ) {
 			add_meta_box(
-				'wmhp_products',
-				__( 'Products & Taxanomies', 'wmhp_hide_price' ),
+				'wmhp_products_box',
+				__( 'Products & Taxonomies', 'hide-price-and-add-to-cart-for-woocommerce' ),
 				array( $this, 'add_products_metabox' ),
 				'wmhp_hide_price',
 				'advanced',
@@ -198,21 +229,21 @@ class WMHP_Admin {
 	 * Add users and roles metabox html.
 	 */
 	public function add_user_role_metabox() {
-		include_once WMHP_PLUGIN_PATH . 'includes/admin/meta-boxes/user-roles.php';
+		include WMHP_PLUGIN_PATH . 'includes/admin/meta-boxes/user-roles.php';
 	}
 
 	/**
 	 * Add products, categories and brands metabox html.
 	 */
 	public function add_products_metabox() {
-		include_once WMHP_PLUGIN_PATH . 'includes/admin/meta-boxes/products.php';
+		include WMHP_PLUGIN_PATH . 'includes/admin/meta-boxes/products.php';
 	}
 
 	/**
 	 * Add options for hide price and add to cart button.
 	 */
 	public function add_hide_price_metabox() {
-		include_once WMHP_PLUGIN_PATH . 'includes/admin/meta-boxes/hide-price.php';
+		include WMHP_PLUGIN_PATH . 'includes/admin/meta-boxes/hide-price.php';
 	}
 }
 

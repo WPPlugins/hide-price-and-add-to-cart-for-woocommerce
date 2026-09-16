@@ -5,7 +5,7 @@
  * - Search products.
  * - Search users.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -24,37 +24,43 @@ class WMHP_Ajax {
 	}
 
 	/**
+	 * Verify the nonce and capability shared by both search endpoints.
+	 *
+	 * @return string The search term.
+	 */
+	private function authorize() {
+
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+
+		if ( ! wp_verify_nonce( $nonce, 'wmhp_ajax_search' ) || ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Unauthorized access.', 'hide-price-and-add-to-cart-for-woocommerce' ) ), 403 );
+		}
+
+		return isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( $_POST['q'] ) ) : '';
+	}
+
+	/**
 	 * Search products.
 	 */
 	public function search_products() {
 
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : 0;
+		$search = $this->authorize();
 
-		if ( ! wp_verify_nonce( $nonce, 'wp_nonce' ) ) {
-			die( esc_html__( 'Unauthorized access.', 'wmhp_hide_price' ) );
-		}
-
-		$search = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( $_POST['q'] ) ) : '';
-
-		$args = array(
-			'post_type'   => array( 'product' ),
-			'post_status' => 'publish',
-			's'           => $search,
-			'orderby'     => 'relevance',
-			'order'       => 'ASC',
-			'numberposts' => 25,
+		$products = get_posts(
+			array(
+				'post_type'   => 'product',
+				'post_status' => 'publish',
+				's'           => $search,
+				'orderby'     => 'relevance',
+				'order'       => 'ASC',
+				'numberposts' => 25,
+			)
 		);
 
-		$products      = get_posts( $args );
 		$products_data = array();
 
-		if ( ! empty( $products ) ) {
-
-			foreach ( $products as $product ) {
-
-				$title           = $product->post_title;
-				$products_data[] = array( $product->ID, $title );
-			}
+		foreach ( $products as $product ) {
+			$products_data[] = array( $product->ID, $product->post_title );
 		}
 
 		wp_send_json( $products_data );
@@ -65,35 +71,26 @@ class WMHP_Ajax {
 	 */
 	public function search_users() {
 
-		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : 0;
+		$search = $this->authorize();
 
-		if ( ! wp_verify_nonce( $nonce, 'wp_nonce' ) ) {
-			die( esc_html__( 'Unauthorized access.', 'wmhp_hide_price' ) );
+		if ( ! current_user_can( 'list_users' ) ) {
+			wp_send_json( array() );
 		}
 
-		$s = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( $_POST['q'] ) ) : '';
-
-		$users = new WP_User_Query(
+		$query = new WP_User_Query(
 			array(
-				'search'         => '*' . esc_html( $s ) . '*',
-				'search_columns' => array(
-					'user_login',
-					'user_nicename',
-					'user_email',
-				),
-				'orderby'        => 'relevance',
+				'search'         => '*' . $search . '*',
+				'search_columns' => array( 'user_login', 'user_nicename', 'user_email', 'display_name' ),
+				'number'         => 25,
+				'orderby'        => 'display_name',
 				'order'          => 'ASC',
 			)
 		);
 
-		$users_found = $users->get_results();
-		$users       = array();
+		$users = array();
 
-		if ( ! empty( $users_found ) ) {
-			foreach ( $users_found as $user ) {
-				$title   = $user->display_name . '(' . $user->user_email . ')';
-				$users[] = array( $user->ID, $title );
-			}
+		foreach ( $query->get_results() as $user ) {
+			$users[] = array( $user->ID, $user->display_name . ' (' . $user->user_email . ')' );
 		}
 
 		wp_send_json( $users );

@@ -1,3 +1,15 @@
+2026-09-16 - version 1.0.3
+* Fix brand and tag targeting saving only the last selected term
+* Fix theme template override path
+* Fix rule-list filtering on cache hits and flush caches on trash/restore/delete
+* Stop replacing prices and buttons in management REST API (wc/v3) responses
+* Fix bundled translations not loading; text domain now matches the plugin slug
+* Fix duplicate element IDs and doubled checked attributes in the rule editor
+* Sanitise inputs per field type; validate the custom link URL
+* Load admin assets only on Hide Price Rule screens
+* Require PHP 7.4+ and WordPress 6.2+; declare HPOS and Cart/Checkout blocks compatibility
+* Add wmhp_should_apply_rules filter and wmhp_after_single_add_to_cart_replacement action
+
 2026-08-20 - version 1.0.2
 * Add button styling options for the custom link button (CSS classes, remove default style, background and text color, width, height, padding, margin, border radius, font size)
 * Add an additional CSS field for the custom link button

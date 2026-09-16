@@ -7,13 +7,13 @@
  *
  * This template can be overridden by copying it to yourtheme/woocommerce/wm-hide-price/custom-link/style-one.php.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$button_class = isset( $button_class ) ? $button_class : 'button';
-$button_style = isset( $button_style ) ? $button_style : '';
+$button_class = isset( $button_class ) ? $button_class : 'button'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template variable from wc_get_template().
+$button_style = isset( $button_style ) ? $button_style : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template variable from wc_get_template().
 
 ?>
 <div class="wm-hide-atc-text-container">

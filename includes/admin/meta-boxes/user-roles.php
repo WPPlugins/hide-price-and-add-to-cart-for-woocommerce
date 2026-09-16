@@ -1,59 +1,53 @@
 <?php
 /**
- * WooManager Hide price by user roles.
+ * Users and roles meta box.
  *
- * @package woo-managers-hide-price-lite
+ * @package hide-price-and-add-to-cart-for-woocommerce
  */
 
 defined( 'ABSPATH' ) || exit;
 
 global $wp_roles, $post;
 
-$rule_id = $post->ID;
+$wmhp_rule_id = $post->ID;
 
-$user_roles = $wp_roles->get_names();
-
-$wmhp_users       = (array) get_post_meta( $rule_id, 'wmhp_users', true );
-$wmhp_users_roles = (array) get_post_meta( $rule_id, 'wmhp_users_roles', true );
-
+$wmhp_role_names  = $wp_roles ? $wp_roles->get_names() : array();
+$wmhp_users       = array_map( 'intval', (array) get_post_meta( $wmhp_rule_id, 'wmhp_users', true ) );
+$wmhp_users_roles = array_map( 'strval', (array) get_post_meta( $wmhp_rule_id, 'wmhp_users_roles', true ) );
 ?>
 <div class="wp-metabox metabox wmhp_metabox">
 	<table class="wmhp_metabox_table">
 		<tr>
 			<th>
-				<?php esc_html_e( 'Select User(s)', 'wmhp_hide_price' ); ?>
+				<label for="wmhp_users"><?php esc_html_e( 'Select User(s)', 'hide-price-and-add-to-cart-for-woocommerce' ); ?></label>
 			</th>
 			<td>
-				<select class="wmhp_users" name="wmhp_users[]" id="wmhp_users" multiple>
+				<select class="wmhp_users" name="wmhp_users[]" id="wmhp_users" multiple data-placeholder="<?php esc_attr_e( 'Search users…', 'hide-price-and-add-to-cart-for-woocommerce' ); ?>">
 					<?php
-					foreach ( $wmhp_users as $user_id ) :
-
-						$user = get_user_by( 'id', $user_id );
-
-						if ( ! is_a( $user, 'WP_User' ) ) {
+					foreach ( $wmhp_users as $wmhp_user_id ) :
+						$wmhp_user = get_user_by( 'id', $wmhp_user_id );
+						if ( ! $wmhp_user instanceof WP_User ) {
 							continue;
 						}
-
-						$display_name = $user->display_name . '(' . $user->user_email . ')';
 						?>
-						<option value="<?php echo intval( $user_id ); ?>" selected><?php echo esc_attr( $display_name ); ?></option>
+						<option value="<?php echo (int) $wmhp_user_id; ?>" selected><?php echo esc_html( $wmhp_user->display_name . ' (' . $wmhp_user->user_email . ')' ); ?></option>
 					<?php endforeach; ?>
 				</select>
-				<?php wc_help_tip( 'Select individual users for rule.', true ); ?>
+				<?php echo wc_help_tip( __( 'Select individual users for the rule.', 'hide-price-and-add-to-cart-for-woocommerce' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wc_help_tip() returns escaped markup. ?>
 			</td>
 		</tr>
 		<tr>
 			<th>
-				<?php esc_html_e( 'Include user roles', 'wmhp_hide_price' ); ?>
+				<label for="wmhp_users_roles"><?php esc_html_e( 'Include user roles', 'hide-price-and-add-to-cart-for-woocommerce' ); ?></label>
 			</th>
 			<td>
 				<select class="wmhp_select2" name="wmhp_users_roles[]" id="wmhp_users_roles" multiple>
-					<?php foreach ( $user_roles as $role_val => $role_name ) : ?>
-						<option value="<?php echo esc_attr( $role_val ); ?>" <?php echo in_array( $role_val, $wmhp_users_roles ) ? 'selected' : ''; ?>><?php echo esc_attr( $role_name ); ?></option>
+					<?php foreach ( $wmhp_role_names as $wmhp_role_val => $wmhp_role_name ) : ?>
+						<option value="<?php echo esc_attr( $wmhp_role_val ); ?>" <?php selected( in_array( (string) $wmhp_role_val, $wmhp_users_roles, true ) ); ?>><?php echo esc_html( $wmhp_role_name ); ?></option>
 					<?php endforeach; ?>
-					<option value="guest" <?php echo in_array( 'guest', $wmhp_users_roles ) ? 'selected' : ''; ?>><?php esc_html_e( 'Guest', 'wmhp_hide_price' ); ?></option>
+					<option value="guest" <?php selected( in_array( 'guest', $wmhp_users_roles, true ) ); ?>><?php esc_html_e( 'Guest (not logged in)', 'hide-price-and-add-to-cart-for-woocommerce' ); ?></option>
 				</select>
-				<?php wc_help_tip( 'Select the user roles that apply to this rule.', true ); ?>
+				<?php echo wc_help_tip( __( 'Select the user roles that apply to this rule. Leave users and roles empty to apply the rule to everyone.', 'hide-price-and-add-to-cart-for-woocommerce' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</td>
 		</tr>
 	</table>
