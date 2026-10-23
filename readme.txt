@@ -4,7 +4,7 @@ Tags: hide price woocommerce, woocommerce catalog mode, hide add to cart woocomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Hide product prices and the Add to Cart button in WooCommerce with rule-based co
 
 == Description ==
 
-**Hide Price and Add to Cart for WooCommerce** gives store owners full rule-based control over pricing visibility and purchase options — no coding required.
+**[Hide Price and Add to Cart for WooCommerce](https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/)** gives store owners full rule-based control over pricing visibility and purchase options — no coding required.
 
 Create unlimited visibility rules and define exactly who sees prices and the Add to Cart button, and on which products. Each rule lets you target specific products, categories, tags, or brands, and apply it to specific user roles, individual users, or guest visitors.
 
@@ -100,6 +100,35 @@ Fully internationalized with a `.pot` file included. Ready for translation into 
 * Create a catalog-only experience for trade show or brochure-style stores
 * Allow browsing but require login before any purchase can be made
 
+= Free and Pro =
+
+Everything described above is included in this free plugin, with no rule limits, no time limits and no locked settings.
+
+For stores that need more, [Hide Price & Add to Cart for WooCommerce — Pro](https://woomanagers.com/extensions/hide-price-add-to-cart-pro/) is available from WooManagers. It adds:
+
+* Geolocation targeting — show or hide prices by country, state, city or ZIP code
+* Inline enquiry forms — replace the Add to Cart button with a Contact Form 7, WPForms or Gravity Forms form
+* Variable product selectors on shop and archive pages
+* A global performance settings panel
+
+The free plugin works on its own and does not require the Pro version.
+
+= Part of the WMGRs B2B range =
+
+Hide Price and Add to Cart is part of the free WMGRs range of B2B and wholesale tools for WooCommerce. Each plugin works on its own and they work well together:
+
+* [WMGRs Role Based Pricing for WooCommerce](https://wordpress.org/plugins/wmgrs-role-based-pricing-for-woocommerce/) — wholesale and trade prices per user role.
+* [WMGRs Tiered Pricing for WooCommerce](https://wordpress.org/plugins/wmgrs-tiered-pricing-for-woocommerce/) — quantity-based bulk discounts.
+* [WMGRs Catalog Access Rules for WooCommerce](https://wordpress.org/plugins/wmgrs-catalog-access-rules-for-woocommerce/) — hide products or categories from guests or selected roles.
+* [WMGRs Minimum Order Quantity & Amount for WooCommerce](https://wordpress.org/plugins/wmgrs-minimum-order-quantity-amount-for-woocommerce/) — minimum quantities, pack sizes and a minimum order amount.
+* [WMGRs Request a Quote for WooCommerce](https://wordpress.org/plugins/wmgrs-request-a-quote-for-woocommerce/) — let customers request a quote instead of checking out.
+* [WMGRs Tax and VAT Exempt for WooCommerce](https://wordpress.org/plugins/wmgrs-tax-and-vat-exempt-for-woocommerce/) — VAT number field and tax-exempt customers.
+* [WMGRs Registration Form & Account Approval for WooCommerce](https://wordpress.org/plugins/wmgrs-registration-form-account-approval-for-woocommerce/) — custom registration fields and manual approval of new customer accounts.
+
+= Documentation and support =
+
+Documentation, setup guides and the full WooManagers extension catalog are on [woomanagers.com](https://woomanagers.com/). For questions about this plugin, visit the [plugin page](https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/) or use the wordpress.org support forum.
+
 == Installation ==
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install it directly from the WordPress plugin directory.
@@ -144,6 +173,12 @@ Unlimited. There is no cap on the number of rules.
 = Is this plugin compatible with WooCommerce Subscriptions? =
 Yes. The Add to Cart replacement logic explicitly handles WooCommerce Subscription product types.
 
+= Is there a Pro version? =
+Yes. [Hide Price & Add to Cart for WooCommerce — Pro](https://woomanagers.com/extensions/hide-price-add-to-cart-pro/) adds geolocation targeting (country, state, city, ZIP code), inline enquiry forms (Contact Form 7, WPForms, Gravity Forms), variable product selectors on archive pages and a global performance settings panel. Every feature listed on this page is included in the free plugin.
+
+= Where can I find documentation? =
+Setup guides and documentation are on the [plugin page](https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/) at woomanagers.com. For help, open a topic in the wordpress.org support forum for this plugin.
+
 = Can I use this on a WordPress Multisite? =
 The plugin is designed for standard WordPress installations. Multisite support has not been officially tested.
 
@@ -158,6 +193,10 @@ The plugin is designed for standard WordPress installations. Multisite support h
 7. Button Styling options — add custom CSS classes, remove the default button style, and set colors, dimensions, spacing, and custom CSS for the custom link button.
 
 == Changelog ==
+
+= 1.0.4 =
+* Compatibility: Tested with WooCommerce 11.1.
+* Readme: Added documentation and support links, a Free and Pro comparison and the WMGRs B2B range.
 
 = 1.0.3 =
 * Fix: Brand targeting and tag targeting now save every selected term (the tag and brand fields only kept the last selection).
@@ -187,6 +226,9 @@ The plugin is designed for standard WordPress installations. Multisite support h
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Compatibility release: tested with WooCommerce 11.1. No settings change.
 
 = 1.0.3 =
 Compatibility and bug-fix release: brand/tag targeting saves correctly, REST API responses keep real prices, translations load, HPOS compatibility declared. Now requires PHP 7.4 and WordPress 6.2.

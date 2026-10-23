@@ -1,3 +1,6 @@
+2026-09-17 - version 1.0.4
+* Declare compatibility with WooCommerce 11.1
+
 2026-09-16 - version 1.0.3
 * Fix brand and tag targeting saving only the last selected term
 * Fix theme template override path
