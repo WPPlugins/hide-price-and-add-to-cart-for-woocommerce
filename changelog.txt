@@ -1,3 +1,10 @@
+2026-11-12 - version 1.0.5
+* Rebrand to B2B Managers (b2bmanagers.com); plugin URI and author updated
+* Add b2bmanagers_replace_price_text, b2bmanagers_replace_add_to_cart_text and b2bmanagers_custom_button_atts filters; the woomanagers_* filters still run for backward compatibility
+* Ask whether to keep or delete the rules when the plugin is deleted from the Plugins screen
+* Show the replacement text when a rule uses a Pro-only form option and Pro is not active
+* Declare compatibility with WooCommerce 11.2
+
 2026-09-17 - version 1.0.4
 * Declare compatibility with WooCommerce 11.1
 

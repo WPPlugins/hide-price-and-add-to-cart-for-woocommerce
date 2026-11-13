@@ -99,15 +99,27 @@ class WMHP_Price {
 		$replace_text = (string) get_post_meta( $rule_id, 'wmhp_replace_price_text', true );
 
 		/**
-		 * Filter the text that replaces a hidden price.
+		 * Legacy name of the filter below, kept so existing customisations keep working.
 		 *
 		 * @since 1.0.0
+		 * @deprecated 1.0.5 Use b2bmanagers_replace_price_text.
 		 *
 		 * @param string     $replace_text Replacement text.
 		 * @param int        $rule_id      Rule ID.
 		 * @param WC_Product $product      Product.
 		 */
-		return apply_filters( 'woomanagers_replace_price_text', $replace_text, $rule_id, $product );
+		$replace_text = apply_filters( 'woomanagers_replace_price_text', $replace_text, $rule_id, $product );
+
+		/**
+		 * Filter the text that replaces a hidden price.
+		 *
+		 * @since 1.0.5
+		 *
+		 * @param string     $replace_text Replacement text.
+		 * @param int        $rule_id      Rule ID.
+		 * @param WC_Product $product      Product.
+		 */
+		return apply_filters( 'b2bmanagers_replace_price_text', $replace_text, $rule_id, $product );
 	}
 }
 

@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: Hide Price and Add to Cart for WooCommerce
- * Plugin URI: https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/
+ * Plugin URI: https://b2bmanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/
  * Description: Hide product prices and the Add to Cart button with rule-based control — by product, category, tag, brand, user or role. Replace them with text or a custom link button.
- * Version: 1.0.4
- * Author: WooManagers (WMGRs)
- * Author URI: https://woomanagers.com/
+ * Version: 1.0.5
+ * Author: B2B Managers
+ * Author URI: https://b2bmanagers.com/
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: hide-price-and-add-to-cart-for-woocommerce
@@ -14,7 +14,7 @@
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * WC requires at least: 8.2
- * WC tested up to: 11.1
+ * WC tested up to: 11.2
  *
  * @package hide-price-and-add-to-cart-for-woocommerce
  */

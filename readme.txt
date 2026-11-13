@@ -4,7 +4,7 @@ Tags: hide price woocommerce, woocommerce catalog mode, hide add to cart woocomm
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Hide product prices and the Add to Cart button in WooCommerce with rule-based co
 
 == Description ==
 
-**[Hide Price and Add to Cart for WooCommerce](https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/)** gives store owners full rule-based control over pricing visibility and purchase options — no coding required.
+**[Hide Price and Add to Cart for WooCommerce](https://b2bmanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/)**, by B2B Managers, gives store owners full rule-based control over pricing visibility and purchase options — no coding required.
 
 Create unlimited visibility rules and define exactly who sees prices and the Add to Cart button, and on which products. Each rule lets you target specific products, categories, tags, or brands, and apply it to specific user roles, individual users, or guest visitors.
 
@@ -68,9 +68,12 @@ Rules are cached using WordPress object cache, so your store runs fast even with
 
 **Developer-Friendly with Custom Hooks**
 Extend and customize the plugin's behavior using built-in filters:
-* `woomanagers_replace_price_text` — Filter the replacement text shown instead of the price
-* `woomanagers_replace_add_to_cart_text` — Filter the replacement text shown instead of the Add to Cart button
+* `b2bmanagers_replace_price_text` — Filter the replacement text shown instead of the price
+* `b2bmanagers_replace_add_to_cart_text` — Filter the replacement text shown instead of the Add to Cart button
+* `b2bmanagers_custom_button_atts` — Filter the class and style attributes of the custom link button
 * `wmhp_hide_price_register_post_type` — Customize the Hide Price Rules post type registration
+
+The older `woomanagers_replace_price_text`, `woomanagers_replace_add_to_cart_text` and `woomanagers_custom_button_atts` filters still run, so code written for earlier versions keeps working. New code should use the `b2bmanagers_` names.
 
 **Translation Ready**
 Fully internationalized with a `.pot` file included. Ready for translation into any language.
@@ -104,7 +107,7 @@ Fully internationalized with a `.pot` file included. Ready for translation into 
 
 Everything described above is included in this free plugin, with no rule limits, no time limits and no locked settings.
 
-For stores that need more, [Hide Price & Add to Cart for WooCommerce — Pro](https://woomanagers.com/extensions/hide-price-add-to-cart-pro/) is available from WooManagers. It adds:
+For stores that need more, [Hide Price & Add to Cart Pro for WooCommerce](https://b2bmanagers.com/extensions/hide-price-add-to-cart-pro/) is available from B2B Managers. It adds:
 
 * Geolocation targeting — show or hide prices by country, state, city or ZIP code
 * Inline enquiry forms — replace the Add to Cart button with a Contact Form 7, WPForms or Gravity Forms form
@@ -113,21 +116,22 @@ For stores that need more, [Hide Price & Add to Cart for WooCommerce — Pro](ht
 
 The free plugin works on its own and does not require the Pro version.
 
-= Part of the WMGRs B2B range =
+= Part of the B2B Managers range =
 
-Hide Price and Add to Cart is part of the free WMGRs range of B2B and wholesale tools for WooCommerce. Each plugin works on its own and they work well together:
+Hide Price and Add to Cart is part of a free range of B2B and wholesale tools for WooCommerce by B2B Managers. Each plugin works on its own and they work well together:
 
-* [WMGRs Role Based Pricing for WooCommerce](https://wordpress.org/plugins/wmgrs-role-based-pricing-for-woocommerce/) — wholesale and trade prices per user role.
-* [WMGRs Tiered Pricing for WooCommerce](https://wordpress.org/plugins/wmgrs-tiered-pricing-for-woocommerce/) — quantity-based bulk discounts.
-* [WMGRs Catalog Access Rules for WooCommerce](https://wordpress.org/plugins/wmgrs-catalog-access-rules-for-woocommerce/) — hide products or categories from guests or selected roles.
-* [WMGRs Minimum Order Quantity & Amount for WooCommerce](https://wordpress.org/plugins/wmgrs-minimum-order-quantity-amount-for-woocommerce/) — minimum quantities, pack sizes and a minimum order amount.
-* [WMGRs Request a Quote for WooCommerce](https://wordpress.org/plugins/wmgrs-request-a-quote-for-woocommerce/) — let customers request a quote instead of checking out.
-* [WMGRs Tax and VAT Exempt for WooCommerce](https://wordpress.org/plugins/wmgrs-tax-and-vat-exempt-for-woocommerce/) — VAT number field and tax-exempt customers.
-* [WMGRs Registration Form & Account Approval for WooCommerce](https://wordpress.org/plugins/wmgrs-registration-form-account-approval-for-woocommerce/) — custom registration fields and manual approval of new customer accounts.
+* [Role Based Pricing for WooCommerce](https://wordpress.org/plugins/wmgrs-role-based-pricing-for-woocommerce/) — wholesale and trade prices per user role.
+* [Tiered Pricing for WooCommerce](https://wordpress.org/plugins/wmgrs-tiered-pricing-for-woocommerce/) — quantity-based bulk discounts.
+* [Catalog Access Rules for WooCommerce](https://wordpress.org/plugins/wmgrs-catalog-access-rules-for-woocommerce/) — hide products or categories from guests or selected roles.
+* [Minimum Order Quantity & Amount for WooCommerce](https://wordpress.org/plugins/wmgrs-minimum-order-quantity-amount-for-woocommerce/) — minimum quantities, pack sizes and a minimum order amount.
+* [Request a Quote for WooCommerce](https://wordpress.org/plugins/wmgrs-request-a-quote-for-woocommerce/) — let customers request a quote instead of checking out.
+* [Registration Form & Account Approval for WooCommerce](https://wordpress.org/plugins/wmgrs-registration-form-account-approval-for-woocommerce/) — custom registration fields and manual approval of new customer accounts.
+* [Tax and VAT Exempt for WooCommerce](https://wordpress.org/plugins/wmgrs-tax-and-vat-exempt-for-woocommerce/) — VAT number field and tax-exempt customers.
+* [Hide Payment & Shipping Methods by User Role for WooCommerce](https://wordpress.org/plugins/hide-payment-and-shipping-methods-for-woocommerce/) — a different checkout for each customer group.
 
 = Documentation and support =
 
-Documentation, setup guides and the full WooManagers extension catalog are on [woomanagers.com](https://woomanagers.com/). For questions about this plugin, visit the [plugin page](https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/) or use the wordpress.org support forum.
+Documentation, setup guides and the full B2B Managers extension catalogue are on [b2bmanagers.com](https://b2bmanagers.com/). For questions about this plugin, visit the [plugin page](https://b2bmanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/) or use the wordpress.org support forum.
 
 == Installation ==
 
@@ -135,7 +139,7 @@ Documentation, setup guides and the full WooManagers extension catalog are on [w
 2. Activate the plugin through the **Plugins** screen in WordPress.
 3. Make sure WooCommerce is installed and active — this plugin requires it.
 4. Navigate to **WooCommerce → Hide Price Rules** in your admin menu.
-5. Click **Add New Rule**, give it a title, and configure your settings:
+5. Click **Add New** (the editor opens as "Add new Rule"), give the rule a title, and configure your settings:
    - Under **Hide Price & Add to Cart**: choose whether to hide the price, set replacement text, hide the Add to Cart button, and choose whether to replace it with text or a custom link button.
    - Under **Users & Roles**: select individual users and/or user roles the rule applies to.
    - Under **Products & Taxonomies**: select whether to apply to all products, or pick specific products, categories, tags, or brands.
@@ -165,7 +169,7 @@ Yes. Rules are enforced on both archive (shop, category, tag) pages and on singl
 No. The plugin hides prices at the display level using WooCommerce's standard price filter. Product pages remain fully indexable by search engines.
 
 = Does this plugin require WooCommerce? =
-Yes. WooCommerce must be installed and activated. The plugin will automatically deactivate and show an admin notice if WooCommerce is not detected.
+Yes. WooCommerce must be installed and activated. If WooCommerce is not active, the plugin stays active but does nothing and shows an admin notice until WooCommerce is activated.
 
 = How many rules can I create? =
 Unlimited. There is no cap on the number of rules.
@@ -174,10 +178,13 @@ Unlimited. There is no cap on the number of rules.
 Yes. The Add to Cart replacement logic explicitly handles WooCommerce Subscription product types.
 
 = Is there a Pro version? =
-Yes. [Hide Price & Add to Cart for WooCommerce — Pro](https://woomanagers.com/extensions/hide-price-add-to-cart-pro/) adds geolocation targeting (country, state, city, ZIP code), inline enquiry forms (Contact Form 7, WPForms, Gravity Forms), variable product selectors on archive pages and a global performance settings panel. Every feature listed on this page is included in the free plugin.
+Yes. [Hide Price & Add to Cart Pro for WooCommerce](https://b2bmanagers.com/extensions/hide-price-add-to-cart-pro/) adds geolocation targeting (country, state, city, ZIP code), inline enquiry forms (Contact Form 7, WPForms, Gravity Forms), variable product selectors on archive pages and a global performance settings panel. Every feature listed on this page is included in the free plugin.
 
 = Where can I find documentation? =
-Setup guides and documentation are on the [plugin page](https://woomanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/) at woomanagers.com. For help, open a topic in the wordpress.org support forum for this plugin.
+Setup guides and documentation are on the [plugin page](https://b2bmanagers.com/extensions/hide-price-and-add-to-cart-for-woocommerce/) at b2bmanagers.com. For help, open a topic in the wordpress.org support forum for this plugin.
+
+= What happens to my rules if I delete the plugin? =
+When you delete the plugin from the Plugins screen, it asks whether to keep your Hide Price Rules or delete them too. Kept rules come back if you install the plugin again. If Hide Price & Add to Cart Pro or the B2B Managers Suite is installed, the rules are always kept because they use them.
 
 = Can I use this on a WordPress Multisite? =
 The plugin is designed for standard WordPress installations. Multisite support has not been officially tested.
@@ -193,6 +200,13 @@ The plugin is designed for standard WordPress installations. Multisite support h
 7. Button Styling options — add custom CSS classes, remove the default button style, and set colors, dimensions, spacing, and custom CSS for the custom link button.
 
 == Changelog ==
+
+= 1.0.5 =
+* Brand: WooManagers is now B2B Managers. The author name and links now point to b2bmanagers.com. Your rules and settings are unchanged.
+* Dev: New filter names `b2bmanagers_replace_price_text`, `b2bmanagers_replace_add_to_cart_text` and `b2bmanagers_custom_button_atts`. The old `woomanagers_*` names still run, so existing customisations keep working; please switch to the new names.
+* New: Deleting the plugin from the Plugins screen asks whether to keep or delete your Hide Price Rules. Rules are kept unless you choose to delete them.
+* Fix: If a rule uses a form option saved while the Pro version was active, the replacement text is shown instead of leaving the product with no button.
+* Compatibility: Tested with WooCommerce 11.2.
 
 = 1.0.4 =
 * Compatibility: Tested with WooCommerce 11.1.
@@ -226,6 +240,9 @@ The plugin is designed for standard WordPress installations. Multisite support h
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.5 =
+Rebrand to B2B Managers and a keep-or-delete choice when deleting the plugin. Your rules and settings are unchanged.
 
 = 1.0.4 =
 Compatibility release: tested with WooCommerce 11.1. No settings change.

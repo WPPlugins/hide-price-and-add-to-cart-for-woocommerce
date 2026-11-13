@@ -147,6 +147,13 @@ class WMHP_Atc_Btn {
 			$replace_link = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_link', true );
 			$button_atts  = WMHP_GF::get_custom_button_atts( $rule_id );
 			WMHP_GF::show_custom_link( $replace_text, $replace_link, $button_atts );
+
+		} elseif ( '' !== $atc_options && ! class_exists( 'WMHP_Pro_Forms' ) ) {
+
+			// A form option saved while Pro was active. Without Pro nothing
+			// renders it, so show the replacement text, as shop listings do,
+			// rather than leaving the product with no button at all.
+			WMHP_GF::show_text( $this->get_rule_atc_replace_text( $rule_id, $product ) );
 		}
 
 		/**
@@ -207,15 +214,27 @@ class WMHP_Atc_Btn {
 		$replace_text = (string) get_post_meta( $rule_id, 'wmhp_replace_atc_text', true );
 
 		/**
-		 * Filter the text (or button label) that replaces the Add to Cart button.
+		 * Legacy name of the filter below, kept so existing customisations keep working.
 		 *
 		 * @since 1.0.0
+		 * @deprecated 1.0.5 Use b2bmanagers_replace_add_to_cart_text.
 		 *
 		 * @param string     $replace_text Replacement text.
 		 * @param int        $rule_id      Rule ID.
 		 * @param WC_Product $product      Product.
 		 */
-		return apply_filters( 'woomanagers_replace_add_to_cart_text', $replace_text, $rule_id, $product );
+		$replace_text = apply_filters( 'woomanagers_replace_add_to_cart_text', $replace_text, $rule_id, $product );
+
+		/**
+		 * Filter the text (or button label) that replaces the Add to Cart button.
+		 *
+		 * @since 1.0.5
+		 *
+		 * @param string     $replace_text Replacement text.
+		 * @param int        $rule_id      Rule ID.
+		 * @param WC_Product $product      Product.
+		 */
+		return apply_filters( 'b2bmanagers_replace_add_to_cart_text', $replace_text, $rule_id, $product );
 	}
 }
 

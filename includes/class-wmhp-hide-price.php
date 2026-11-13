@@ -82,7 +82,7 @@ class WMHP_Hide_Price {
 		}
 
 		if ( ! defined( 'WMHP_PLUGIN_VERSION' ) ) {
-			define( 'WMHP_PLUGIN_VERSION', '1.0.4' );
+			define( 'WMHP_PLUGIN_VERSION', '1.0.5' );
 		}
 	}
 
@@ -97,6 +97,11 @@ class WMHP_Hide_Price {
 
 		if ( is_admin() ) {
 			include_once WMHP_PLUGIN_PATH . 'includes/class-wmhp-admin.php';
+
+			// Standalone plugin only: inside B2B Managers Suite there is no uninstall step to ask about.
+			if ( file_exists( WMHP_PLUGIN_PATH . 'includes/class-wmhp-uninstall-prompt.php' ) ) {
+				include_once WMHP_PLUGIN_PATH . 'includes/class-wmhp-uninstall-prompt.php';
+			}
 		}
 
 		include_once WMHP_PLUGIN_PATH . 'includes/class-wmhp-price.php';

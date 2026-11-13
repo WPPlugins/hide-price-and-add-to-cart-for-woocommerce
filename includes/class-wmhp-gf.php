@@ -351,14 +351,25 @@ class WMHP_GF {
 		);
 
 		/**
-		 * Filter the class and style attributes of the custom link button.
+		 * Legacy name of the filter below, kept so existing customisations keep working.
 		 *
 		 * @since 1.0.2
+		 * @deprecated 1.0.5 Use b2bmanagers_custom_button_atts.
 		 *
 		 * @param array $atts    { 'class' => string, 'style' => string }.
 		 * @param int   $rule_id Rule ID.
 		 */
-		return apply_filters( 'woomanagers_custom_button_atts', $atts, $rule_id );
+		$atts = apply_filters( 'woomanagers_custom_button_atts', $atts, $rule_id );
+
+		/**
+		 * Filter the class and style attributes of the custom link button.
+		 *
+		 * @since 1.0.5
+		 *
+		 * @param array $atts    { 'class' => string, 'style' => string }.
+		 * @param int   $rule_id Rule ID.
+		 */
+		return apply_filters( 'b2bmanagers_custom_button_atts', $atts, $rule_id );
 	}
 
 	/**

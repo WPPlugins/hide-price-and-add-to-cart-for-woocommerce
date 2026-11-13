@@ -5,7 +5,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hide-price-and-add-to-cart-for-woocommerce/\n"
 "POT-Creation-Date: 2026-08-20 00:00+0000\n"
 "PO-Revision-Date: 2026-08-20 00:00+0000\n"
-"Last-Translator: WooManagers\n"
+"Last-Translator: B2B Managers\n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
 "MIME-Version: 1.0\n"
@@ -20,7 +20,7 @@ msgid "Hide price and add to cart Lite"
 msgstr "Prijs en in winkelwagen verbergen Lite"
 
 #. URI of the plugin
-msgid "https://woomanagers.com/"
+msgid "https://b2bmanagers.com/"
 msgstr ""
 
 #. Description of the plugin
@@ -29,11 +29,11 @@ msgstr ""
 "Verberg de prijs en de knop «In winkelwagen» voor WooCommerce-producten."
 
 #. Author of the plugin
-msgid "WooManagers"
+msgid "B2B Managers"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://woomanagers.com"
+msgid "https://b2bmanagers.com"
 msgstr ""
 
 #: includes/class-wmhp-hide-price.php:155
