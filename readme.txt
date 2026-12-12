@@ -2,9 +2,9 @@
 Contributors: woomanagers
 Tags: hide price woocommerce, woocommerce catalog mode, hide add to cart woocommerce, woocommerce b2b, role based pricing woocommerce
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -201,6 +201,11 @@ The plugin is designed for standard WordPress installations. Multisite support h
 
 == Changelog ==
 
+= 1.0.6 =
+* Fix: Products with a hidden Add to Cart button can no longer be added to the cart through a theme's own product-card button, a quick view or a direct add-to-cart link. The rule is now enforced in the cart, and such a product is removed from a cart it was already in.
+* New: Products with a hidden Add to Cart button get the `wmhp-atc-hidden` CSS class on shop and category pages.
+* Dev: New `b2bmanagers_hide_atc_block_purchase` filter. Return false to hide the button without blocking the purchase.
+
 = 1.0.5 =
 * Brand: WooManagers is now B2B Managers. The author name and links now point to b2bmanagers.com. Your rules and settings are unchanged.
 * Dev: New filter names `b2bmanagers_replace_price_text`, `b2bmanagers_replace_add_to_cart_text` and `b2bmanagers_custom_button_atts`. The old `woomanagers_*` names still run, so existing customisations keep working; please switch to the new names.
@@ -240,6 +245,9 @@ The plugin is designed for standard WordPress installations. Multisite support h
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Hide Add to Cart rules are now enforced in the cart, so theme buttons and direct links cannot bypass them.
 
 = 1.0.5 =
 Rebrand to B2B Managers and a keep-or-delete choice when deleting the plugin. Your rules and settings are unchanged.

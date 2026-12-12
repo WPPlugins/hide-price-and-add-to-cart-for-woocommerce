@@ -35,6 +35,13 @@ class WMHP_Atc_Btn {
 
 		add_filter( 'woocommerce_loop_add_to_cart_link', array( $this, 'replace_loop_add_to_cart' ), 100, 2 );
 
+		// Enforce the rule in the cart itself, so a theme's own product-card button, a quick
+		// view or a direct ?add-to-cart= link cannot bypass the hidden button.
+		add_filter( 'woocommerce_is_purchasable', array( $this, 'block_purchase' ), 100, 2 );
+		add_filter( 'woocommerce_variation_is_purchasable', array( $this, 'block_purchase' ), 100, 2 );
+
+		add_filter( 'woocommerce_post_class', array( $this, 'add_product_class' ), 10, 2 );
+
 		add_action( 'woocommerce_init', array( $this, 'add_hooks' ) );
 	}
 
@@ -82,6 +89,65 @@ class WMHP_Atc_Btn {
 		}
 
 		return 0;
+	}
+
+	/**
+	 * Make a product non-purchasable for visitors a hide-add-to-cart rule applies to.
+	 *
+	 * WooCommerce checks this before every add to cart (classic, AJAX and Store API) and
+	 * when a cart is loaded from the session, so the product cannot be bought through a
+	 * button this plugin does not control, and is removed from a cart it is already in.
+	 *
+	 * @since 1.0.6
+	 *
+	 * @param bool       $purchasable Whether the product can be purchased.
+	 * @param WC_Product $product     Product object.
+	 *
+	 * @return bool
+	 */
+	public function block_purchase( $purchasable, $product ) {
+
+		if ( ! $purchasable || ( is_admin() && ! wp_doing_ajax() ) ) {
+			return $purchasable;
+		}
+
+		$rule_id = $this->get_active_rule( $product );
+
+		if ( ! $rule_id ) {
+			return $purchasable;
+		}
+
+		/**
+		 * Filter whether a product whose Add to Cart button is hidden is also blocked from
+		 * being added to the cart. Return false to only hide the button.
+		 *
+		 * @since 1.0.6
+		 *
+		 * @param bool       $block   Whether to block the purchase.
+		 * @param int        $rule_id Active rule ID.
+		 * @param WC_Product $product Product.
+		 */
+		return ! apply_filters( 'b2bmanagers_hide_atc_block_purchase', true, $rule_id, $product );
+	}
+
+	/**
+	 * Add a CSS class to products whose Add to Cart button is hidden, so theme-specific
+	 * buttons that do not use the WooCommerce loop button can be targeted.
+	 *
+	 * @since 1.0.6
+	 *
+	 * @param string[]   $classes Product classes.
+	 * @param WC_Product $product Product object.
+	 *
+	 * @return string[]
+	 */
+	public function add_product_class( $classes, $product ) {
+
+		if ( $this->get_active_rule( $product ) ) {
+			$classes[] = 'wmhp-atc-hidden';
+		}
+
+		return $classes;
 	}
 
 	/**

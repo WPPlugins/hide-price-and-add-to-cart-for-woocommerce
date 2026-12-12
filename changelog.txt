@@ -1,3 +1,8 @@
+2026-12-04 - version 1.0.6
+* Enforce hide add to cart rules in the cart: block theme product-card buttons, quick views and direct add-to-cart links
+* Add wmhp-atc-hidden product class on shop and category pages
+* Add b2bmanagers_hide_atc_block_purchase filter
+
 2026-11-12 - version 1.0.5
 * Rebrand to B2B Managers (b2bmanagers.com); plugin URI and author updated
 * Add b2bmanagers_replace_price_text, b2bmanagers_replace_add_to_cart_text and b2bmanagers_custom_button_atts filters; the woomanagers_* filters still run for backward compatibility
